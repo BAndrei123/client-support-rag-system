@@ -1,0 +1,173 @@
+{
+  "observations": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "sim": 0.8983527421951294,
+      "bm25": 12.837219612921789,
+      "rerank": 0.9931737406171433,
+      "llm_refused": false
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "sim": 0.8761143088340759,
+      "bm25": 9.868843906778874,
+      "rerank": 0.8203715647558781,
+      "llm_refused": false
+    },
+    {
+      "id": "q03",
+      "answerable": true,
+      "sim": 0.9145774245262146,
+      "bm25": 16.000501745174624,
+      "rerank": 0.9999820063078879,
+      "llm_refused": false
+    },
+    {
+      "id": "q04",
+      "answerable": true,
+      "sim": 0.9216156005859375,
+      "bm25": 17.556703764883196,
+      "rerank": 0.9999807968931451,
+      "llm_refused": false
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "sim": 0.8563312888145447,
+      "bm25": 5.316843528939673,
+      "rerank": 0.10547833680575913,
+      "llm_refused": false
+    },
+    {
+      "id": "q06",
+      "answerable": true,
+      "sim": 0.9179577827453613,
+      "bm25": 21.557244135033685,
+      "rerank": 0.9999232544490407,
+      "llm_refused": false
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "sim": 0.8406156301498413,
+      "bm25": 19.046190262891663,
+      "rerank": 0.9960895343291369,
+      "llm_refused": false
+    },
+    {
+      "id": "q08",
+      "answerable": true,
+      "sim": 0.900948703289032,
+      "bm25": 25.639205345278743,
+      "rerank": 0.9913044339439692,
+      "llm_refused": false
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "sim": 0.8929957151412964,
+      "bm25": 9.419942736371025,
+      "rerank": 0.9998222241881778,
+      "llm_refused": false
+    },
+    {
+      "id": "q10",
+      "answerable": true,
+      "sim": 0.8935664892196655,
+      "bm25": 16.660330712572712,
+      "rerank": 0.983078924619297,
+      "llm_refused": false
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "sim": 0.9117185473442078,
+      "bm25": 30.26933980010655,
+      "rerank": 0.9999714227375484,
+      "llm_refused": false
+    },
+    {
+      "id": "q12",
+      "answerable": true,
+      "sim": 0.8999916315078735,
+      "bm25": 16.537621082596065,
+      "rerank": 0.9997487080533037,
+      "llm_refused": false
+    },
+    {
+      "id": "q13",
+      "answerable": true,
+      "sim": 0.8547276258468628,
+      "bm25": 10.438000843352224,
+      "rerank": 0.0631488185072704,
+      "llm_refused": false
+    },
+    {
+      "id": "q14",
+      "answerable": true,
+      "sim": 0.8362780213356018,
+      "bm25": 6.375908948742211,
+      "rerank": 0.014805703695409393,
+      "llm_refused": false
+    },
+    {
+      "id": "q15",
+      "answerable": false,
+      "sim": 0.8221250772476196,
+      "bm25": 5.330741070793804,
+      "rerank": 0.019154723153290205,
+      "llm_refused": false
+    },
+    {
+      "id": "q16",
+      "answerable": false,
+      "sim": 0.9028977155685425,
+      "bm25": 16.000501745174624,
+      "rerank": 0.9996825605229573,
+      "llm_refused": false
+    },
+    {
+      "id": "q17",
+      "answerable": false,
+      "sim": 0.8756687045097351,
+      "bm25": 20.808614330221623,
+      "rerank": 0.9487652607322048,
+      "llm_refused": false
+    },
+    {
+      "id": "q18",
+      "answerable": false,
+      "sim": 0.8419653177261353,
+      "bm25": 8.252498553386243,
+      "rerank": 0.0029322333921657623,
+      "llm_refused": false
+    },
+    {
+      "id": "q19",
+      "answerable": false,
+      "sim": 0.85880446434021,
+      "bm25": 8.038760555735825,
+      "rerank": 0.005044882748304005,
+      "llm_refused": true
+    },
+    {
+      "id": "q20",
+      "answerable": false,
+      "sim": 0.8263453245162964,
+      "bm25": 6.090296814956655,
+      "rerank": 0.013989142465320686,
+      "llm_refused": false
+    }
+  ],
+  "chosen": {
+    "tau_sim": 0.83,
+    "tau_bm25": 8.0,
+    "tau_rerank": 0.01,
+    "dev_f1": 0.8,
+    "dev_false_abstention": 0.0,
+    "dev_unanswerable_recall": 0.6666666666666666,
+    "dev_caught_by_gates": 4
+  }
+}

@@ -1,0 +1,63 @@
+# Configurare globală a asistentului RAG TechNova
+
+paths:
+  kb_dir: data/kb
+  index_dir: data/index
+  questions: data/eval/questions.jsonl
+  thresholds: data/index/thresholds.json   # scris de scripts/calibrate.py (suprascrie valorile de mai jos)
+  results_dir: results
+
+models:
+  llm: qwen2.5:3b                 # orice model Ollama; recomandat qwen2.5:7b dacă ai >=8 GB VRAM
+  judge_llm: qwen2.5:3b           # model folosit ca evaluator (LLM-as-judge)
+  embedding: intfloat/multilingual-e5-base
+  reranker: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1   # alternativ: BAAI/bge-reranker-v2-m3
+  ollama_host: http://localhost:11434
+
+retrieval:
+  k_candidates: 20     # câte fragmente aduce fiecare index înainte de fuziune
+  k_rrf: 60            # constanta RRF (ca în 007_contextual)
+  k_context: 4         # câte fragmente ajung la LLM
+  rerank_fusion_k: null  # null = ordinea dată doar de reranker. Cu 60: ordinea = 1/(60 + loc RRF) +
+                         # 1/(60 + loc reranker) („varianta A”): recall@1 mai bun (.943 -> .966), dar
+                         # răspunsuri finale puțin mai slabe pe test (vezi results/fusion_k60/)
+
+# Praguri implicite pentru abținere (pot fi recalibrate)
+thresholds:
+  tau_sim: 0.80        # similaritate cosinus minimă (e5 dă valori ~0.7-0.9)
+  tau_bm25: 6.0        # scor BM25 brut minim
+  tau_rerank: 0.10     # scor minim cross-encoder (după sigmoid)
+
+abstention_message: >-
+  Nu dispun de suficiente informații în documentele magazinului pentru a răspunde
+  la această întrebare. Vă rog contactați suport@technova.ro sau 0371 000 222.
+
+# Profiluri experimentale (vezi scripts/run_eval.py)
+profiles:
+  baseline:
+    retrievers: [vector]
+    contextual_chunks: false
+    rerank: false
+    gates: false          # straturile 1, 2 și 4 dezactivate; rămâne doar promptul (stratul 3)
+  proposed:
+    retrievers: [bm25, vector]
+    contextual_chunks: true
+    rerank: true
+    gates: true
+    negation_check: lenient   # „Nu, …” trece dacă evidence e susținut SAU un fragment neagă subiectul întrebării
+  proposed_strict:            # variantă: „Nu, …” trece doar cu evidence copiat din fragmente
+    retrievers: [bm25, vector]
+    contextual_chunks: true
+    rerank: true
+    gates: true
+    negation_check: strict
+  proposed_no_context:    # ablație: fără contextual chunking
+    retrievers: [bm25, vector]
+    contextual_chunks: false
+    rerank: true
+    gates: true
+  proposed_no_gates:      # ablație: retrieval complet, dar abținere doar prin prompt
+    retrievers: [bm25, vector]
+    contextual_chunks: true
+    rerank: true
+    gates: false

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+# indexul se reconstruiește cu scripts/build_index.py (cache-ul de context e păstrat pentru reproductibilitate)
+data/index/*.npy
+*.log
